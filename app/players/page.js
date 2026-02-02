@@ -31,12 +31,12 @@ export default function Players() {
       alert('Please select a tournament first');
       return;
     }
-    const newPlayer = { id: Date.now().toString(), name, age, role, country, basePrice, tournamentId: selectedTournament, sold: false };
+    const newPlayer = { id: Date.now().toString(), name, age, role, country: 'India', basePrice, tournamentId: selectedTournament, sold: false };
     const all = JSON.parse(localStorage.getItem('players') || '[]');
     const updated = [...all, newPlayer];
     localStorage.setItem('players', JSON.stringify(updated));
     loadPlayers(selectedTournament);
-    setName(''); setAge(''); setRole(''); setCountry(''); setBasePrice('');
+    setName(''); setAge(''); setRole(''); setBasePrice('');
   };
 
   return (
@@ -53,7 +53,7 @@ export default function Players() {
             <option value="Bowler">Bowler</option>
             <option value="All rounder">All rounder</option>
           </select>
-          <input type="text" placeholder="Country" value={country} onChange={(e) => setCountry(e.target.value)} className="p-2 border rounded" required />
+          <input type="text" placeholder="Country" value="India" className="p-2 border rounded bg-gray-100" disabled />
           <input type="number" placeholder="Base Price" value={basePrice} onChange={(e) => setBasePrice(e.target.value)} className="p-2 border rounded" required />
         </div>
         <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Add Player</button>

@@ -25,6 +25,7 @@ Create a components for cricket auction application. Below is the list of requir
 13. Delete .tsx file which are not required. All components should be created in js file only
 14. Make Role input as select dropdown input with options Batter, Bowler, All rounder
 15. In Players page, With budget and remaing details it should also show the players list which are sold to their respective team with their role and price of that particular player
+16. Make country field on players page as default value as India and disable the input field
 
 ---
 
